@@ -1,22 +1,32 @@
 {
+  "id": "./",
   "short_name": "myFon",
-  "name": "myFon",
+  "name": "Dashboard myFon",
   "icons": [
     {
-      "src": "favicon.png",
+      "src": "icon-maskable-192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
-      "src": "favicon.png",
+      "src": "icon-512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
   "start_url": "./",
-  "background_color": "#ffffff",
+  "background_color": "#0d0b1f",
   "display": "standalone",
   "scope": "./",
-  "theme_color": "#007bff",
+  "orientation": "portrait",
+  "theme_color": "#9b6bff",
   "description": "Sistem pintar untuk merekod telefon bimbit murid PSV di Smk Taman Medan."
 }

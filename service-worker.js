@@ -1,10 +1,13 @@
-const CACHE_NAME = 'dashboard-kehadiran-v20';
+const CACHE_NAME = 'dashboard-kehadiran-v21';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './logo-sekolah.jpg',
   './favicon.png',
+  './icon-maskable-192.png',
+  './icon-maskable-512.png',
+  './icon-512.png',
   './app.js'
 ];
 

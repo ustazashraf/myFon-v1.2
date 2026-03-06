@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9b6bff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="myFon">
   <title>Dashboard myFon</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-maskable-192.png">
+  <link rel="apple-touch-icon" href="icon-maskable-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -86,6 +93,29 @@
     .hero p {
       color: var(--text-muted);
       margin: 0;
+    }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .install-button {
+      width: auto;
+      min-width: 190px;
+      padding: 0 18px;
+    }
+
+    .install-button.d-none {
+      display: none !important;
+    }
+
+    .install-hint {
+      color: var(--text-muted);
+      font-size: 0.88rem;
     }
 
     .hero-head {
@@ -696,6 +726,10 @@
           <span class="tag">Dashboard myFon</span>
           <h1 class="brand-title">myFon</h1>
           <p>Sistem pintar untuk merekod telefon bimbit murid PSV di Smk Taman Medan.</p>
+          <div class="hero-actions">
+            <button id="installAppButton" class="btn-modern install-button d-none" type="button">Pasang Aplikasi</button>
+            <div id="installHint" class="install-hint"></div>
+          </div>
         </div>
         <img class="school-logo" src="logo-sekolah.jpg" alt="Logo Sekolah">
       </div>

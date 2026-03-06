@@ -7,6 +7,81 @@ $(document).ready(function() {
     });
   }
 
+  let deferredInstallPrompt = null;
+  const installAppButton = document.getElementById("installAppButton");
+  const installHint = document.getElementById("installHint");
+
+  function isStandaloneMode() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  function isIosDevice() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+  }
+
+  function isLocalhostHost() {
+    return ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname);
+  }
+
+  function updateInstallUi() {
+    if (!installAppButton || !installHint) return;
+
+    if (!window.isSecureContext && !isLocalhostHost()) {
+      installAppButton.classList.add("d-none");
+      installHint.textContent = "Install app memerlukan laman dibuka melalui HTTPS.";
+      return;
+    }
+
+    if (isStandaloneMode()) {
+      installAppButton.classList.add("d-none");
+      installHint.textContent = "Aplikasi sudah dipasang pada peranti ini.";
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      installAppButton.classList.remove("d-none");
+      installHint.textContent = "Tekan butang ini untuk pasang myFon pada skrin utama.";
+      return;
+    }
+
+    installAppButton.classList.add("d-none");
+
+    if (isIosDevice()) {
+      installHint.textContent = "Di iPhone/iPad, buka menu Share kemudian pilih Add to Home Screen.";
+      return;
+    }
+
+    installHint.textContent = "Jika butang install belum muncul, buka menu browser dan pilih Install app atau Add to Home screen.";
+  }
+
+  window.addEventListener("beforeinstallprompt", function(event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallUi();
+  });
+
+  window.addEventListener("appinstalled", function() {
+    deferredInstallPrompt = null;
+    updateInstallUi();
+  });
+
+  if (installAppButton) {
+    installAppButton.addEventListener("click", async function() {
+      if (!deferredInstallPrompt) return;
+
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (error) {
+        console.error("Install prompt gagal:", error);
+      }
+      deferredInstallPrompt = null;
+      updateInstallUi();
+    });
+  }
+
+  updateInstallUi();
+
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4w2GYtoSmL1-aWZ4QU3cfy4yps_g707AARWWYQyKquMtpR9UgkhrCrWAsjbw2y6mH/exec";
   const SHEET_ID = "1qg1D0lhokOzR3sfecmQK83tdsxJq6HAPwYtP8K6DpH4";
   const SHEET_NAME = "log_imbas";
